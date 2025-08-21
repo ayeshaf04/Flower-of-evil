@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWER OF EVIL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+            color: #e0e1dd;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(13, 27, 42, 0.9);
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: #e63946;
+            text-shadow: 0 0 15px rgba(230, 57, 70, 0.5);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: #a8dadc;
+            margin-bottom: 1rem;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        nav a {
+            color: #e0e1dd;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #e63946;
+            background: rgba(230, 57, 70, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(26, 36, 56, 0.7);
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .flower-card {
+            background: rgba(26, 36, 56, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(230, 57, 70, 0.4);
+        }
+
+        .flower-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .flower-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .flower-card:hover .flower-img img {
+            transform: scale(1.1);
+        }
+
+        .flower-info {
+            padding: 1.5rem;
+        }
+
+        .flower-info h3 {
+            color: #e63946;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .flower-info .scientific {
+            color: #a8dadc;
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .flower-info .description {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .toxicity {
+            display: flex;
+            align-items: center;
+            color: #e63946;
+            font-weight: 500;
+        }
+
+        .toxicity i {
+            margin-right: 0.5rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 27, 42, 0.95);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: #1b263b;
+            max-width: 800px;
+            margin: 2rem auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+            animation: modalFade 0.3s;
+        }
+
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #e0e1dd;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #e63946;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            background: rgba(13, 27, 42, 0.9);
+            color: #a8dadc;
+        }
+
+        .warning {
+            color: #e63946;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>FLOWER OF EVIL</h1>
+        <div class="subtitle">Beauty in Danger: A Collection of Poisonous Blooms</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section id="home" class="intro">
+            <h2>Nature's Most Beautiful Deceptions</h2>
+            <p>Throughout history, flowers have symbolized love, beauty, and purity. But hidden among these delicate creations are some of nature's most potent toxins. This collection showcases flowers that captivate with their beauty while concealing deadly secrets.</p>
+            <p class="warning"><i class="fas fa-skull-crossbones"></i> Warning: Many of these plants are extremely dangerous. Do not handle without proper knowledge and protection.</p>
+        </section>
+
+        <section id="gallery">
+            <h2>Poisonous Flowers</h2>
+            <div class="gallery">
+                <!-- Flower cards will be generated by JavaScript -->
+            </div>
+        </section>
+
+        <section id="about" class="intro">
+            <h2>About This Project</h2>
+            <p>"Flower of Evil" is an educational project aimed at raising awareness about poisonous plants found in nature and gardens. Many people are unaware of the potential dangers lurking in their own backyards.</p>
+            <p>This project is created for informational purposes only. Never ingest or handle any plant without proper identification and knowledge.</p>
+        </section>
+
+        <section id="contact" class="intro">
+            <h2>Contact</h2>
+            <p>If you have questions or suggestions about this project, please reach out to us at <a href="mailto:info@flowerofevil.com" style="color: #a8dadc;">info@flowerofevil.com</a>.</p>
+        </section>
+    </div>
+
+    <div id="modal" class="modal">
+        <span class="close-btn">&times;</span>
+        <div class="modal-content">
+            <!-- Modal content will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <footer>
+        <p>FLOWER OF EVIL &copy; 2023 | An educational project about poisonous plants</p>
+        <p>Created for GitHub</p>
+    </footer>
+
+    <script>
+        // Flower data
+        const flowers = [
+            {
+                name: "Belladonna",
+                scientific: "Atropa belladonna",
+                image: "https://images.unsplash.com/photo-1597848212624-e9e789c6bf7d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                toxicity: "Extremely Toxic",
+                description: "Also known as deadly nightshade, all parts of this plant are poisonous. It contains tropane alkaloids that can cause delirium, hallucinations, and death.",
+                symptoms: "Dilated pupils, sensitivity to light, blurred vision, loss of balance, headache, confusion, convulsions."
+            },
+            {
+                name: "Oleander",
+                scientific: "Nerium oleander",
+                image: "https://images.unsplash.com/photo-1596461404969-9d24c1575c72?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                toxicity: "Highly Toxic",
+                description: "One of the most poisonous commonly grown garden plants. Even inhaling the smoke from burning oleander can cause problems.",
+                symptoms: "Nausea, vomiting, abdominal pain, irregular heart rate, dizziness, and potentially death."
+            },
+            {
+                name: "Foxglove",
+                scientific: "Digitalis purpurea",
+                image: "https://images.unsplash.com/photo-1590632537926-2c76b0f4fd6b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                toxicity: "Highly Toxic",
+                description: "Source of the heart medicine digitalis, but improper use can be deadly. All parts of the plant are toxic.",
+                symptoms: "Nausea, vomiting, diarrhea, severe headache, blurred vision, hallucinations, heart problems."
+            },
+            {
+                name: "Monkshood",
+                scientific: "Aconitum napellus",
+                image: "https://images.unsplash.com/photo-1592264927802-4ccef0bc6ac2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                toxicity: "Extremely Toxic",
+                description: "Also known as wolfsbane, this plant has been used historically as a poison on arrows and in hunting.",
+                symptoms: "Burning sensation, numbness, nausea, vomiting, respiratory paralysis, heart failure."
+            },
+            {
+                name: "White Snakeroot",
+                scientific: "Ageratina altissima",
+                image: "https://images.unsplash.com/photo-1590632537926-2c76b0f4fd6b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                toxicity: "Highly Toxic",
+                description: "This plant was responsible for the death of Abraham Lincoln's mother. When consumed by cattle, the toxin can pass into milk.",
+                symptoms: "Weakness, nausea, abdominal discomfort, irregular heartbeats, and potentially death."
+            },
+            {
+                name: "Castor Bean",
+                scientific: "Ricinus communis",
+                image: "https://images.unsplash.com/photo-1590632537926-2c76b0f4fd6b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+                toxicity: "Extremely Toxic",
+                description: "The seeds contain ricin, one of the most toxic naturally occurring substances. Just one seed can kill a child.",
+                symptoms: "Burning sensation in mouth, abdominal pain, vomiting, diarrhea, dehydration, seizures, organ failure."
+            }
+        ];
+
+        // Generate flower cards
+        const gallery = document.querySelector('.gallery');
+        
+        flowers.forEach(flower => {
+            const card = document.createElement('div');
+            card.className = 'flower-card';
+            card.innerHTML = `
+                <div class="flower-img">
+                    <img src="${flower.image}" alt="${flower.name}">
+                </div>
+                <div class="flower-info">
+                    <h3>${flower.name}</h3>
+                    <div class="scientific">${flower.scientific}</div>
+                    <p class="description">${flower.description.substring(0, 100)}...</p>
+                    <div class="toxicity">
+                        <i class="fas fa-skull-crossbones"></i> ${flower.toxicity}
+                    </div>
+                </div>
+            `;
+            
+            card.addEventListener('click', () => openModal(flower));
+            gallery.appendChild(card);
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('modal');
+        const modalContent = document.querySelector('.modal-content');
+        const closeBtn = document.querySelector('.close-btn');
+        
+        function openModal(flower) {
+            modalContent.innerHTML = `
+                <div class="flower-img">
+                    <img src="${flower.image}" alt="${flower.name}">
+                </div>
+                <div class="flower-info" style="padding: 2rem;">
+                    <h3>${flower.name}</h3>
+                    <div class="scientific">${flower.scientific}</div>
+                    <div class="toxicity" style="margin-bottom: 1rem;">
+                        <i class="fas fa-skull-crossbones"></i> ${flower.toxicity}
+                    </div>
+                    <p class="description">${flower.description}</p>
+                    <h4 style="color: #e63946; margin-top: 1.5rem;">Symptoms of Poisoning:</h4>
+                    <p>${flower.symptoms}</p>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        closeBtn.addEventListener('click', closeModal);
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
